@@ -24,6 +24,8 @@ public class Game {
   public void play() {
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
+      MessageCli.ASK_HUMAN_INPUT.printMessage();
+      String[] playerInput = new String[2];
       currentRound++;
     }
   }
