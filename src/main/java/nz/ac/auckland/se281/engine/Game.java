@@ -9,13 +9,14 @@ public class Game {
   public Difficulty difficulty;
   public int totalRounds;
   public int currentRound;
+  public String namePlayer;
 
   public Game() {
     
   }
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
-    String namePlayer = options[0];
+    namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
     this.difficulty = difficulty;
     this.totalRounds = numRounds;
@@ -31,17 +32,14 @@ public class Game {
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
         input = Utils.scanner.nextLine();
-        System.out.println(input);
         playerInput = input.split(" ");
-        if (playerInput.length != 2) {
-          MessageCli.INVALID_HUMAN_INPUT.printMessage();
-          continue;
-        }
         String playerColor = playerInput[0].toUpperCase();
         String playerColorLetter = String.valueOf(playerColor.charAt(0)).toUpperCase();
         String guessColor = playerInput[1].toUpperCase();
         String guessColorLetter = String.valueOf(guessColor.charAt(0)).toUpperCase();
-        if (!playerColorLetter.matches("R|G|B|Y") || !guessColorLetter.matches("R|G|B|Y")) {
+        System.out.println(input);
+        MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor, guessColor);
+        if (!"RGBY".contains(playerColorLetter) || !"RGBY".contains(guessColorLetter) || playerInput.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
           continue;
         }
