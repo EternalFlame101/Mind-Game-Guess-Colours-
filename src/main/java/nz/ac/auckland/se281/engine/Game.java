@@ -3,18 +3,21 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
+  // Constants, fields and variables defined here
   public static String AI_NAME = "HAL-9000";
   public Difficulty difficulty;
   public int totalRounds;
   public int currentRound;
   public String namePlayer;
+  public Colour playerColor;
+  public Colour guessColor;
 
-  public Game() {
-    
-  }
+  public Game() {}
 
+  // Constructor for the Game class
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
@@ -29,32 +32,35 @@ public class Game {
       String input;
       String[] playerInput;
       boolean validInput = false;
+
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
         input = Utils.scanner.nextLine();
         playerInput = input.split(" ");
+        System.out.println(input);
 
         if (playerInput.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
           continue;
         }
 
-        String playerColor = playerInput[0].toUpperCase();
-        String guessColor = playerInput[1].toUpperCase();
-        String playerColorLetter = String.valueOf(playerColor.charAt(0)).toUpperCase();
-        String guessColorLetter = String.valueOf(guessColor.charAt(0)).toUpperCase();
-        System.out.println(input);
+        // Use the Colour enum to validate and convert input
+        playerColor = Colour.fromInput(playerInput[0]);
+        guessColor = Colour.fromInput(playerInput[1]);
 
-        if (!"RGBY".contains(playerColorLetter) || !"RGBY".contains(guessColorLetter)) {
+        if (playerColor == null || guessColor == null) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
           continue;
         }
 
-        String playerColourFullString = playerColorLetter.replace("R", "RED").replace("G", "GREEN")
-            .replace("B", "BLUE").replace("Y", "YELLOW");
-        String guessColorFullString = guessColorLetter.replace("R", "RED").replace("G", "GREEN")
-        .replace("B", "BLUE").replace("Y", "YELLOW");
-        MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColourFullString, guessColorFullString);
+        if (currentRound % 3 == 0) {
+          // Generate a random power colour for the round
+          Colour powerColour = Colour.getRandomColourForPowerColour();
+          MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.name());
+        }
+
+        // Print the move information using the Colour enum
+        MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor.name(), guessColor.name());
         validInput = true;
       }
       currentRound++;
