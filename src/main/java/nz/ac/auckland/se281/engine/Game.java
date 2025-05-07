@@ -2,6 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.cli.Utils;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -25,7 +26,22 @@ public class Game {
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
       MessageCli.ASK_HUMAN_INPUT.printMessage();
-      String[] playerInput = new String[2];
+      if (Utils.scanner.hasNextLine()) {
+        String input = Utils.scanner.nextLine();
+        String[] playerInput = input.split(" ");
+        if (playerInput.length != 2) {
+          MessageCli.INVALID_HUMAN_INPUT.printMessage();
+          return;
+        }
+        String playerColor = playerInput[0].toUpperCase();
+        String guessColor = playerInput[1].toUpperCase();
+        if (!playerColor.matches("RED|GREEN|BLUE|YELLOW") || !guessColor.matches("RED|GREEN|BLUE|YELLOW")) {
+          MessageCli.INVALID_HUMAN_INPUT.printMessage();
+          return;
+        }
+      } else {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      }
       currentRound++;
     }
   }
