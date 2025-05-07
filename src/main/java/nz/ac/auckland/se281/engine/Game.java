@@ -22,7 +22,7 @@ public class Game {
   }
 
   public void play() {
-    if (currentRound < totalRounds) {
+    if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
       currentRound++;
     }
