@@ -25,22 +25,27 @@ public class Game {
   public void play() {
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
-      MessageCli.ASK_HUMAN_INPUT.printMessage();
-      if (Utils.scanner.hasNextLine()) {
-        String input = Utils.scanner.nextLine();
-        String[] playerInput = input.split(" ");
+      String input;
+      String[] playerInput;
+      boolean validInput = false;
+      while (!validInput) {
+        MessageCli.ASK_HUMAN_INPUT.printMessage();
+        input = Utils.scanner.nextLine();
+        System.out.println(input);
+        playerInput = input.split(" ");
         if (playerInput.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
-          return;
+          continue;
         }
         String playerColor = playerInput[0].toUpperCase();
+        String playerColorLetter = String.valueOf(playerColor.charAt(0)).toUpperCase();
         String guessColor = playerInput[1].toUpperCase();
-        if (!playerColor.matches("RED|GREEN|BLUE|YELLOW") || !guessColor.matches("RED|GREEN|BLUE|YELLOW")) {
+        String guessColorLetter = String.valueOf(guessColor.charAt(0)).toUpperCase();
+        if (!playerColorLetter.matches("R|G|B|Y") || !guessColorLetter.matches("R|G|B|Y")) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
-          return;
+          continue;
         }
-      } else {
-        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        validInput = true;
       }
       currentRound++;
     }
