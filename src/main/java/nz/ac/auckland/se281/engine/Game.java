@@ -7,7 +7,7 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   // Constants, fields and variables defined here
-  public static String AI_NAME = "HAL-9000";
+  public final static String AI_NAME = "HAL-9000";
   private Difficulty difficulty;
   private int totalRounds;
   private int currentRound;
@@ -17,6 +17,7 @@ public class Game {
   private Strategy strategy;
   private int playerTotalScore;
   private int aiTotalScore;
+  private AiMoveHistory aiMoveHistory = new AiMoveHistory(); // AI move history
 
   public Game() {}
 
@@ -34,12 +35,11 @@ public class Game {
     if (difficulty == Difficulty.EASY) {
       strategy = new RandomStrategy();
     } else if (difficulty == Difficulty.MEDIUM) {
-      strategy = new AvoidLastColourStrategy();
+      strategy = new AvoidLastColourStrategy(aiMoveHistory);
     } else if (difficulty == Difficulty.HARD) {
       strategy = new LeastUsedColourStrategy();
     } else {
       MessageCli.INVALID_DIFFICULTY.printMessage();
-      return;
     }
   }
 
