@@ -98,7 +98,8 @@ public class Game {
 
       // Print the move information using the Colour enum
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
-      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerChosenColour.name(), playerGuessColour.name());
+      MessageCli.PRINT_INFO_MOVE.printMessage(
+          namePlayer, playerChosenColour.name(), playerGuessColour.name());
 
       if (playerGuessColour == aiChosenColour) {
         playerTotalScore++;
@@ -112,7 +113,7 @@ public class Game {
         aiTotalScore++;
         aiRoundScore = 1;
         if (currentRound % 3 == 0 && aiGuessColour == powerColour) {
-          playerRoundScore += 2; // Bonus points for guessing the power colour
+          aiRoundScore += 2; // Bonus points for guessing the power colour
         }
       }
 
