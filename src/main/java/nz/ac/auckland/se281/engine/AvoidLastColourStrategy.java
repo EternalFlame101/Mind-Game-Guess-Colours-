@@ -11,19 +11,16 @@ public class AvoidLastColourStrategy implements Strategy {
 
   @Override
   public Colour chooseColour() {
-    // Avoid the last chosen colour by the AI
-    Colour lastChosenColour = aiMoveHistory.getLastGuessedColourForAi();
-    Colour newColour = Colour.getRandomColourForAi();
-
-    // Ensure the new colour is different from the last chosen colour
-    while (newColour == lastChosenColour) {
-      newColour = Colour.getRandomColourForAi();
-    }
-    return newColour;
+    return Colour.getRandomColourForAi();
   }
 
   @Override
   public Colour guessColour() {
-    return Colour.getRandomColourForAi();
+    // Avoid the last chosen colour by the AI
+    Colour lastGuessedColour = aiMoveHistory.getLastGuessedColourForAi();
+    System.out.println("Last chosen colour: " + lastGuessedColour);
+    Colour newGuessedColour = Colour.getRandomColourExcluding(lastGuessedColour);
+
+    return newGuessedColour;
   }
 }

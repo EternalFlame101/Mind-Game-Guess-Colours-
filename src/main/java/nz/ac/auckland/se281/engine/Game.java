@@ -88,8 +88,14 @@ public class Game {
         aiGuessColour = Colour.getRandomColourForAi();
       } else if (difficulty == Difficulty.MEDIUM) {
         // AI chooses a colour and makes a guess
-        aiChosenColour = Colour.getRandomColourForAi();
-        aiGuessColour = Colour.getRandomColourForAi();
+        if (currentRound < 2) {
+          aiChosenColour = Colour.getRandomColourForAi();
+          aiGuessColour = Colour.getRandomColourForAi();
+        } else {
+          aiChosenColour = Colour.getRandomColourForAi();
+          aiGuessColour = strategy.guessColour();
+        }
+        aiMoveHistory.addAiMove(aiChosenColour.name() + " " + aiGuessColour.name());
       } else if (difficulty == Difficulty.HARD) {
         // AI chooses a colour and makes a guess
         aiChosenColour = Colour.getRandomColourForAi();
@@ -100,6 +106,8 @@ public class Game {
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
       MessageCli.PRINT_INFO_MOVE.printMessage(
           namePlayer, playerChosenColour.name(), playerGuessColour.name());
+
+      aiMoveHistory.addAiMove(aiChosenColour.name() + " " + aiGuessColour.name());
 
       if (playerGuessColour == aiChosenColour) {
         playerTotalScore++;
