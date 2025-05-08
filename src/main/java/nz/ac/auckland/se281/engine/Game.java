@@ -8,12 +8,15 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   // Constants, fields and variables defined here
   public static String AI_NAME = "HAL-9000";
-  public Difficulty difficulty;
-  public int totalRounds;
-  public int currentRound;
-  public String namePlayer;
-  public Colour playerColor;
-  public Colour guessColor;
+  private Difficulty difficulty;
+  private int totalRounds;
+  private int currentRound;
+  private String namePlayer;
+  private Colour playerColor;
+  private Colour guessColor;
+  private Strategy strategy;
+  private int playerScore;
+  private int aiScore;
 
   public Game() {}
 
@@ -24,6 +27,20 @@ public class Game {
     this.difficulty = difficulty;
     this.totalRounds = numRounds;
     this.currentRound = 1;
+    this.playerScore = 0;
+    this.aiScore = 0;
+
+    // Set the AI strategy based on the difficulty level
+    if (difficulty == Difficulty.EASY) {
+      strategy = new RandomStrategy();
+    } else if (difficulty == Difficulty.MEDIUM) {
+      strategy = new AvoidLastColourStrategy();
+    } else if (difficulty == Difficulty.HARD) {
+      strategy = new LeastUsedColourStrategy();
+    } else {
+      MessageCli.INVALID_DIFFICULTY.printMessage();
+      return;
+    }
   }
 
   public void play() {
@@ -32,12 +49,13 @@ public class Game {
       String input;
       String[] playerInput;
       boolean validInput = false;
+      Colour aiChosenColour;
+      Colour aiGuessColour;
 
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
         input = Utils.scanner.nextLine();
         playerInput = input.split(" ");
-        System.out.println(input);
 
         if (playerInput.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
@@ -45,8 +63,8 @@ public class Game {
         }
 
         // Use the Colour enum to validate and convert input
-        playerColor = Colour.fromInput(playerInput[0]);
-        guessColor = Colour.fromInput(playerInput[1]);
+        playerColor = Colour.fromInput(playerInput[0].trim());
+        guessColor = Colour.fromInput(playerInput[1].trim());
 
         if (playerColor == null || guessColor == null) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
@@ -58,11 +76,39 @@ public class Game {
           Colour powerColour = Colour.getRandomColourForPowerColour();
           MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.name());
         }
-
-        // Print the move information using the Colour enum
-        MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor.name(), guessColor.name());
         validInput = true;
       }
+
+      if (difficulty == Difficulty.EASY) {
+        // AI chooses a colour and makes a guess
+        aiChosenColour = Colour.getRandomColourForAi();
+        aiGuessColour = Colour.getRandomColourForAi();
+      } else if (difficulty == Difficulty.MEDIUM) {
+        // AI chooses a colour and makes a guess
+        aiChosenColour = Colour.getRandomColourForAi();
+        aiGuessColour = Colour.getRandomColourForAi();
+      } else {
+        // AI chooses a colour and makes a guess
+        aiChosenColour = Colour.getRandomColourForAi();
+        aiGuessColour = Colour.getRandomColourForAi();
+      }
+
+      // Print the move information using the Colour enum
+      MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
+      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor.name(), guessColor.name());
+      
+      if (guessColor == aiChosenColour) {
+        playerScore++;
+      }
+
+      if (aiGuessColour == playerColor) {
+        aiScore++;
+      }
+
+      // Print the outcome of the round
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerScore);
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiScore);
+
       currentRound++;
     }
   }
