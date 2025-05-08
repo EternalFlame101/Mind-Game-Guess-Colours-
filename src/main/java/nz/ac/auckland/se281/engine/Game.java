@@ -49,8 +49,8 @@ public class Game {
       String input;
       String[] playerInput;
       boolean validInput = false;
-      Colour aiChosenColour;
-      Colour aiGuessColour;
+      Colour aiChosenColour = null;
+      Colour aiGuessColour = null;
       int playerRoundScore = 0;
       int aiRoundScore = 0;
       Colour powerColour = null; // Initialize powerColour to null
@@ -90,7 +90,7 @@ public class Game {
         // AI chooses a colour and makes a guess
         aiChosenColour = Colour.getRandomColourForAi();
         aiGuessColour = Colour.getRandomColourForAi();
-      } else {
+      } else if (difficulty == Difficulty.HARD) {
         // AI chooses a colour and makes a guess
         aiChosenColour = Colour.getRandomColourForAi();
         aiGuessColour = Colour.getRandomColourForAi();
