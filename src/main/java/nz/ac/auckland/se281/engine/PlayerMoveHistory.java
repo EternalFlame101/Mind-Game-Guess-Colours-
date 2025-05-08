@@ -15,9 +15,9 @@ public class PlayerMoveHistory {
     if (playerMoveHistory.isEmpty()) {
       return null; // No moves made yet
     }
-    String lastMove = playerMoveHistory.get(playerMoveHistory.size() - 1);
-    lastMove = lastMove.split(" ")[1];
-    Colour lastChosenPlayerColour = Colour.fromInput(lastMove);
+    String lastPlayerMove = playerMoveHistory.get(playerMoveHistory.size() - 1);
+    lastPlayerMove = lastPlayerMove.split(" ")[0];
+    Colour lastChosenPlayerColour = Colour.fromInput(lastPlayerMove);
 
     if (lastChosenPlayerColour == null) {
       return null; // Invalid colour input
