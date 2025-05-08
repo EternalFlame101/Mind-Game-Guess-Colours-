@@ -12,11 +12,11 @@ public class Game {
   private int totalRounds;
   private int currentRound;
   private String namePlayer;
-  private Colour playerColor;
-  private Colour guessColor;
+  private Colour playerChosenColour;
+  private Colour playerGuessColour;
   private Strategy strategy;
-  private int playerScore;
-  private int aiScore;
+  private int playerTotalScore;
+  private int aiTotalScore;
 
   public Game() {}
 
@@ -27,8 +27,8 @@ public class Game {
     this.difficulty = difficulty;
     this.totalRounds = numRounds;
     this.currentRound = 1;
-    this.playerScore = 0;
-    this.aiScore = 0;
+    this.playerTotalScore = 0;
+    this.aiTotalScore = 0;
 
     // Set the AI strategy based on the difficulty level
     if (difficulty == Difficulty.EASY) {
@@ -53,6 +53,7 @@ public class Game {
       Colour aiGuessColour;
       int playerRoundScore = 0;
       int aiRoundScore = 0;
+      Colour powerColour = null; // Initialize powerColour to null
 
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
@@ -65,17 +66,17 @@ public class Game {
         }
 
         // Use the Colour enum to validate and convert input
-        playerColor = Colour.fromInput(playerInput[0].trim());
-        guessColor = Colour.fromInput(playerInput[1].trim());
+        playerChosenColour = Colour.fromInput(playerInput[0].trim());
+        playerGuessColour = Colour.fromInput(playerInput[1].trim());
 
-        if (playerColor == null || guessColor == null) {
+        if (playerChosenColour == null || playerGuessColour == null) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
           continue;
         }
 
         if (currentRound % 3 == 0) {
           // Generate a random power colour for the round
-          Colour powerColour = Colour.getRandomColourForPowerColour();
+          powerColour = Colour.getRandomColourForPowerColour();
           MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour.name());
         }
         validInput = true;
@@ -97,16 +98,22 @@ public class Game {
 
       // Print the move information using the Colour enum
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
-      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor.name(), guessColor.name());
+      MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerChosenColour.name(), playerGuessColour.name());
 
-      if (guessColor == aiChosenColour) {
-        playerScore++;
+      if (playerGuessColour == aiChosenColour) {
+        playerTotalScore++;
         playerRoundScore = 1;
+        if (currentRound % 3 == 0 && playerGuessColour == powerColour) {
+          playerRoundScore += 2; // Bonus points for guessing the power colour
+        }
       }
 
-      if (aiGuessColour == playerColor) {
-        aiScore++;
+      if (aiGuessColour == playerChosenColour) {
+        aiTotalScore++;
         aiRoundScore = 1;
+        if (currentRound % 3 == 0 && aiGuessColour == powerColour) {
+          playerRoundScore += 2; // Bonus points for guessing the power colour
+        }
       }
 
       // Print the outcome of the round
