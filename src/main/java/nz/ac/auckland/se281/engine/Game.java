@@ -51,6 +51,8 @@ public class Game {
       boolean validInput = false;
       Colour aiChosenColour;
       Colour aiGuessColour;
+      int playerRoundScore = 0;
+      int aiRoundScore = 0;
 
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
@@ -96,18 +98,23 @@ public class Game {
       // Print the move information using the Colour enum
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
       MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, playerColor.name(), guessColor.name());
-      
+
       if (guessColor == aiChosenColour) {
         playerScore++;
+        playerRoundScore = 1;
       }
 
       if (aiGuessColour == playerColor) {
         aiScore++;
+        aiRoundScore = 1;
       }
 
       // Print the outcome of the round
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerScore);
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiScore);
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerRoundScore);
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiRoundScore);
+
+      playerRoundScore = 0;
+      aiRoundScore = 0;
 
       currentRound++;
     }
