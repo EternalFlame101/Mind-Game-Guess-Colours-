@@ -17,7 +17,7 @@ public class Game {
   private Strategy strategy;
   private int playerTotalScore;
   private int aiTotalScore;
-  private AiMoveHistory aiMoveHistory = new AiMoveHistory(); // AI move history
+  private PlayerMoveHistory playerMoveHistory = new PlayerMoveHistory(); // AI move history
 
   public Game() {}
 
@@ -35,7 +35,7 @@ public class Game {
     if (difficulty == Difficulty.EASY) {
       strategy = new RandomStrategy();
     } else if (difficulty == Difficulty.MEDIUM) {
-      strategy = new AvoidLastColourStrategy(aiMoveHistory);
+      strategy = new AvoidLastColourStrategy(playerMoveHistory);
     } else if (difficulty == Difficulty.HARD) {
       strategy = new LeastUsedColourStrategy();
     } else {
@@ -95,7 +95,6 @@ public class Game {
           aiChosenColour = Colour.getRandomColourForAi();
           aiGuessColour = strategy.guessColour();
         }
-        aiMoveHistory.addAiMove(aiChosenColour.name() + " " + aiGuessColour.name());
       } else if (difficulty == Difficulty.HARD) {
         // AI chooses a colour and makes a guess
         aiChosenColour = Colour.getRandomColourForAi();
@@ -107,7 +106,7 @@ public class Game {
       MessageCli.PRINT_INFO_MOVE.printMessage(
           namePlayer, playerChosenColour.name(), playerGuessColour.name());
 
-      aiMoveHistory.addAiMove(aiChosenColour.name() + " " + aiGuessColour.name());
+          playerMoveHistory.addPlayerMove(playerChosenColour.name() + " " + playerGuessColour.name());
 
       if (playerGuessColour == aiChosenColour) {
         playerTotalScore++;
