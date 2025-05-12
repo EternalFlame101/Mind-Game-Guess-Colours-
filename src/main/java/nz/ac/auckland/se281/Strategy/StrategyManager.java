@@ -8,8 +8,12 @@ public class StrategyManager {
   private AiDifficulty currentDifficulty;
 
   public void setStrategy(
-      Difficulty difficulty, int currentRound, PlayerMoveHistory playerMoveHistory) {
-    currentDifficulty = StrategyFactory.createAiDifficulty(difficulty, playerMoveHistory);
+      Difficulty difficulty,
+      int currentRound,
+      PlayerMoveHistory playerMoveHistory,
+      AiRoundScore aiRoundScoreList) {
+    currentDifficulty =
+        StrategyFactory.createAiDifficulty(difficulty, playerMoveHistory, aiRoundScoreList);
     currentDifficulty.initializeStrategy(currentRound);
   }
 

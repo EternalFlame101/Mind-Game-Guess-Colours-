@@ -2,13 +2,16 @@ package nz.ac.auckland.se281.Factory;
 
 import nz.ac.auckland.se281.Strategy.AiStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.Strategy.AiRoundScore;
 
 public abstract class AiDifficulty {
   protected AiStrategy aiStrategy;
   protected PlayerMoveHistory playerMoveHistory;
+  protected AiRoundScore aiRoundScoreList;
 
-  public AiDifficulty(PlayerMoveHistory playerMoveHistory) {
+  public AiDifficulty(PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     this.playerMoveHistory = playerMoveHistory;
+    this.aiRoundScoreList = aiRoundScoreList;
   }
 
   public abstract void initializeStrategy(int currentRound);

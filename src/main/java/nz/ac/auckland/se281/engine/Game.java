@@ -1,6 +1,7 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
+import nz.ac.auckland.se281.Strategy.AiRoundScore;
 import nz.ac.auckland.se281.Strategy.AiStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
 import nz.ac.auckland.se281.Strategy.StrategyManager;
@@ -11,17 +12,18 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   // Constants, fields and variables defined here
   public static final String AI_NAME = "HAL-9000";
-  private Difficulty difficulty = null;
+  private Difficulty difficulty;
   private int totalRounds;
   private int currentRound;
   private String namePlayer;
   private Colour playerChosenColour;
   private Colour playerGuessColour;
-  private AiStrategy aiStrategy = null; // AI strategy
+  private AiStrategy aiStrategy; // AI strategy
   private int playerTotalScore;
   private int aiTotalScore;
-  private PlayerMoveHistory playerMoveHistory = new PlayerMoveHistory(); // AI move history
-  private StrategyManager strategyManager = new StrategyManager();
+  private PlayerMoveHistory playerMoveHistory; // AI move history
+  private StrategyManager strategyManager;
+  private AiRoundScore aiRoundScoreList; // AI round score
 
   public Game() {}
 
@@ -34,9 +36,12 @@ public class Game {
     this.currentRound = 1;
     this.playerTotalScore = 0;
     this.aiTotalScore = 0;
+    this.playerMoveHistory = new PlayerMoveHistory();
+    this.aiRoundScoreList = new AiRoundScore();
+    this.strategyManager = new StrategyManager();
 
     // Use the factory to create the AI difficulty
-    strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory);
+    strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory, aiRoundScoreList);
     aiStrategy = strategyManager.getCurrentStrategy();
   }
 
@@ -63,7 +68,7 @@ public class Game {
         }
 
         // Set the strategy dynamically based on difficulty and round
-        strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory);
+        strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory, aiRoundScoreList);
         aiStrategy = strategyManager.getCurrentStrategy();
 
         // Use the Colour enum to validate and convert input
@@ -109,6 +114,8 @@ public class Game {
           aiRoundScore += 2; // Bonus points for guessing the power colour
         }
       }
+
+      aiRoundScoreList.addAiRoundScore(aiRoundScore);
 
       // Print the outcome of the round
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerRoundScore);

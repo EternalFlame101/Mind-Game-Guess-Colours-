@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.Strategy;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class AvoidLastStrategy implements AiStrategy {
+public class AvoidLastStrategy extends AiStrategy {
   private PlayerMoveHistory playerMoveHistory;
 
   public AvoidLastStrategy(PlayerMoveHistory playerMoveHistory) {
@@ -18,7 +18,6 @@ public class AvoidLastStrategy implements AiStrategy {
   public Colour guessColour() {
     // Avoid the last chosen colour by the AI
     Colour lastGuessedColour = playerMoveHistory.getLastChosenColourForPlayer();
-    System.out.println("Last chosen colour: " + lastGuessedColour);
     Colour newGuessedColour = Colour.getRandomColourExcluding(lastGuessedColour);
 
     return newGuessedColour;

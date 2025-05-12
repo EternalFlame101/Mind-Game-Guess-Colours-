@@ -5,9 +5,8 @@ import nz.ac.auckland.se281.Strategy.RandomStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
 
 public class MediumDifficulty extends AiDifficulty {
-
   public MediumDifficulty(PlayerMoveHistory playerMoveHistory) {
-    super(playerMoveHistory);
+    super(playerMoveHistory, null);
   }
 
   @Override

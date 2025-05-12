@@ -1,12 +1,10 @@
 package nz.ac.auckland.se281.Factory;
 
 import nz.ac.auckland.se281.Strategy.RandomStrategy;
-import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
 
 public class EasyDifficulty extends AiDifficulty {
-
-  public EasyDifficulty(PlayerMoveHistory playerMoveHistory) {
-    super(playerMoveHistory);
+  public EasyDifficulty() {
+    super(null, null); // No need for PlayerMoveHistory or AiRoundScore in Easy difficulty
   }
 
   @Override
