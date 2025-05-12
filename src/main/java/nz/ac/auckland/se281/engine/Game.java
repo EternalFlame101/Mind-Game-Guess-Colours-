@@ -12,7 +12,6 @@ import nz.ac.auckland.se281.strategy.StrategyManager;
 public class Game {
   // Constants, fields and variables defined here
   public static final String AI_NAME = "HAL-9000";
-  private Difficulty difficulty;
   private int totalRounds;
   private int currentRound;
   private String namePlayer;
@@ -27,13 +26,10 @@ public class Game {
   private StrategyManager strategyManager;
   private AiRoundScore aiRoundScoreList; // AI round score
 
-  public Game() {}
-
   // Constructor for the Game class
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
-    this.difficulty = difficulty;
     this.totalRounds = numRounds;
     this.currentRound = 1;
     this.playerTotalScore = 0;
