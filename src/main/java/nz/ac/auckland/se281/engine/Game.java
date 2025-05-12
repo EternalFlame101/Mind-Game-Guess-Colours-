@@ -140,15 +140,31 @@ public class Game {
   }
 
   public void showStats() {
+    // Check if the game has been started
     if (currentRound == 0) {
       MessageCli.GAME_NOT_STARTED.printMessage(); // Error message for unstarted game
       return;
     }
 
+    // Showing the stats during the game
     if (currentRound <= totalRounds) {
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
       return;
+    }
+
+    // Game has ended, show final stats
+    if (currentRound > totalRounds) {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
+
+      if (playerTotalScore > aiTotalScore) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+      } else if (aiTotalScore > playerTotalScore) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+      } else {
+        MessageCli.PRINT_TIE_GAME.printMessage();
+      }
     }
   }
 }
