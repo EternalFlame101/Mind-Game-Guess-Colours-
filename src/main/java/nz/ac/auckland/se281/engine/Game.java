@@ -1,13 +1,13 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
-import nz.ac.auckland.se281.Strategy.AiRoundScore;
-import nz.ac.auckland.se281.Strategy.AiStrategy;
-import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
-import nz.ac.auckland.se281.Strategy.StrategyManager;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
+import nz.ac.auckland.se281.strategy.AiRoundScore;
+import nz.ac.auckland.se281.strategy.AiStrategy;
+import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.strategy.StrategyManager;
 
 public class Game {
   // Constants, fields and variables defined here
@@ -18,6 +18,8 @@ public class Game {
   private String namePlayer;
   private Colour playerChosenColour;
   private Colour playerGuessColour;
+  private Colour aiChosenColour;
+  private Colour aiGuessColour;
   private AiStrategy aiStrategy; // AI strategy
   private int playerTotalScore;
   private int aiTotalScore;
@@ -52,8 +54,6 @@ public class Game {
       String input;
       String[] playerInput;
       boolean validInput = false;
-      Colour aiChosenColour = null;
-      Colour aiGuessColour = null;
       int playerRoundScore = 0;
       int aiRoundScore = 0;
       Colour powerColour = null; // Initialize powerColour to null
@@ -121,9 +121,6 @@ public class Game {
       // Print the outcome of the round
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerRoundScore);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiRoundScore);
-
-      playerRoundScore = 0;
-      aiRoundScore = 0;
 
       currentRound++;
     }

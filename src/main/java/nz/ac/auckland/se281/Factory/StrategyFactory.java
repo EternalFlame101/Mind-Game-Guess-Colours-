@@ -1,19 +1,21 @@
-package nz.ac.auckland.se281.Factory;
+package nz.ac.auckland.se281.factory;
 
 import nz.ac.auckland.se281.Main.Difficulty;
-import nz.ac.auckland.se281.Strategy.AiRoundScore;
-import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.strategy.AiRoundScore;
+import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
 
 public abstract class StrategyFactory {
   public static AiDifficulty createAiDifficulty(
       Difficulty difficulty, PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     switch (difficulty) {
       case EASY:
-        return new EasyDifficulty();
+        return new EasyDifficulty(); // Easy difficulty uses random strategy
       case MEDIUM:
-        return new MediumDifficulty(playerMoveHistory);
+        return new MediumDifficulty(
+            playerMoveHistory); // Medium difficulty uses Random and AvoidLast strategies
       case HARD:
-        return new HardDifficulty(playerMoveHistory, aiRoundScoreList);
+        return new HardDifficulty(
+            playerMoveHistory, aiRoundScoreList); // Hard difficulty uses All 3 stategies
       default:
         return null;
     }

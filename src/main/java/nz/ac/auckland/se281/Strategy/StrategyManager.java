@@ -1,8 +1,8 @@
-package nz.ac.auckland.se281.Strategy;
+package nz.ac.auckland.se281.strategy;
 
-import nz.ac.auckland.se281.Factory.AiDifficulty;
-import nz.ac.auckland.se281.Factory.StrategyFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
+import nz.ac.auckland.se281.factory.AiDifficulty;
+import nz.ac.auckland.se281.factory.StrategyFactory;
 
 public class StrategyManager {
   private AiDifficulty currentDifficulty;
