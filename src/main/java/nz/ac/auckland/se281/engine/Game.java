@@ -1,12 +1,8 @@
 package nz.ac.auckland.se281.engine;
 
-import nz.ac.auckland.se281.Factory.AiDifficulty;
-import nz.ac.auckland.se281.Factory.StrategyFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.Strategy.AiStrategy;
-import nz.ac.auckland.se281.Strategy.AvoidLastStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
-import nz.ac.auckland.se281.Strategy.RandomStrategy;
 import nz.ac.auckland.se281.Strategy.StrategyManager;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
@@ -27,8 +23,7 @@ public class Game {
   private PlayerMoveHistory playerMoveHistory = new PlayerMoveHistory(); // AI move history
   private StrategyManager strategyManager = new StrategyManager();
 
-  public Game() {
-  }
+  public Game() {}
 
   // Constructor for the Game class
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -133,6 +128,6 @@ public class Game {
   }
 
   public AiStrategy getAiStrategy() {
-      return aiStrategy;
+    return aiStrategy;
   }
 }
