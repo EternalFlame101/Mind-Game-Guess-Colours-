@@ -49,6 +49,19 @@ public class Game {
   }
 
   public void play() {
+    // Check if the game has been started
+    if (totalRounds == 0) {
+      MessageCli.GAME_NOT_STARTED.printMessage(); // Error message for unstarted game
+      return;
+    }
+
+    // Check if the game has already ended
+    if (currentRound > totalRounds) {
+        MessageCli.PRINT_END_GAME.printMessage(); // Notify that the game is over
+        showStats(); // Display the stats
+        return;
+    }
+
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
       String input;
