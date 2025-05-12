@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class RandomStrategy implements Strategy {
+public class RandomStrategy implements AiStrategy, AiDifficulty {
   @Override
   public Colour chooseColour() {
     return Colour.getRandomColourForAi();

@@ -7,19 +7,20 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   // Constants, fields and variables defined here
-  public final static String AI_NAME = "HAL-9000";
-  private Difficulty difficulty;
+  public static final String AI_NAME = "HAL-9000";
+  private Difficulty difficulty = null;
   private int totalRounds;
   private int currentRound;
   private String namePlayer;
   private Colour playerChosenColour;
   private Colour playerGuessColour;
-  private Strategy strategy;
+  private AiStrategy strategy = null; // AI strategy
   private int playerTotalScore;
   private int aiTotalScore;
   private PlayerMoveHistory playerMoveHistory = new PlayerMoveHistory(); // AI move history
 
-  public Game() {}
+  public Game() {
+  }
 
   // Constructor for the Game class
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -31,16 +32,8 @@ public class Game {
     this.playerTotalScore = 0;
     this.aiTotalScore = 0;
 
-    // Set the AI strategy based on the difficulty level
-    if (difficulty == Difficulty.EASY) {
-      strategy = new RandomStrategy();
-    } else if (difficulty == Difficulty.MEDIUM) {
-      strategy = new AvoidLastColourStrategy(playerMoveHistory);
-    } else if (difficulty == Difficulty.HARD) {
-      strategy = new LeastUsedColourStrategy();
-    } else {
-      MessageCli.INVALID_DIFFICULTY.printMessage();
-    }
+    // Use the AiFactory to set the AI strategy
+    strategy = AiFactory.createAiStrategy(difficulty, playerMoveHistory);
   }
 
   public void play() {
@@ -84,21 +77,20 @@ public class Game {
 
       if (difficulty == Difficulty.EASY) {
         // AI chooses a colour and makes a guess
-        aiChosenColour = Colour.getRandomColourForAi();
-        aiGuessColour = Colour.getRandomColourForAi();
+        aiChosenColour = strategy.chooseColour();
+        aiGuessColour = strategy.guessColour();
       } else if (difficulty == Difficulty.MEDIUM) {
-        // AI chooses a colour and makes a guess
         if (currentRound < 2) {
-          aiChosenColour = Colour.getRandomColourForAi();
-          aiGuessColour = Colour.getRandomColourForAi();
+          strategy = new RandomStrategy(); // Use random strategy for the first round
         } else {
-          aiChosenColour = Colour.getRandomColourForAi();
-          aiGuessColour = strategy.guessColour();
+          strategy = new AvoidLastColourStrategy(playerMoveHistory); // Switch to AvoidLast strategy
         }
+        aiChosenColour = strategy.chooseColour();
+        aiGuessColour = strategy.guessColour();
       } else if (difficulty == Difficulty.HARD) {
         // AI chooses a colour and makes a guess
-        aiChosenColour = Colour.getRandomColourForAi();
-        aiGuessColour = Colour.getRandomColourForAi();
+        aiChosenColour = strategy.chooseColour();
+        aiGuessColour = strategy.guessColour();
       }
 
       // Print the move information using the Colour enum
@@ -106,7 +98,7 @@ public class Game {
       MessageCli.PRINT_INFO_MOVE.printMessage(
           namePlayer, playerChosenColour.name(), playerGuessColour.name());
 
-          playerMoveHistory.addPlayerMove(playerChosenColour.name() + " " + playerGuessColour.name());
+      playerMoveHistory.addPlayerMove(playerChosenColour.name() + " " + playerGuessColour.name());
 
       if (playerGuessColour == aiChosenColour) {
         playerTotalScore++;
