@@ -1,8 +1,8 @@
 package nz.ac.auckland.se281.Factory;
 
 import nz.ac.auckland.se281.Strategy.AvoidLastStrategy;
-import nz.ac.auckland.se281.Strategy.RandomStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.Strategy.RandomStrategy;
 
 public class MediumDifficulty extends AiDifficulty {
   public MediumDifficulty(PlayerMoveHistory playerMoveHistory) {

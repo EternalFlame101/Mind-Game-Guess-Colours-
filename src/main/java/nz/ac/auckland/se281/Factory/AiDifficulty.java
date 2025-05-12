@@ -1,8 +1,8 @@
 package nz.ac.auckland.se281.Factory;
 
+import nz.ac.auckland.se281.Strategy.AiRoundScore;
 import nz.ac.auckland.se281.Strategy.AiStrategy;
 import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
-import nz.ac.auckland.se281.Strategy.AiRoundScore;
 
 public abstract class AiDifficulty {
   protected AiStrategy aiStrategy;

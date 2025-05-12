@@ -41,7 +41,8 @@ public class Game {
     this.strategyManager = new StrategyManager();
 
     // Use the factory to create the AI difficulty
-    strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory, aiRoundScoreList);
+    strategyManager.createDifficulty(difficulty, playerMoveHistory, aiRoundScoreList);
+    strategyManager.updateStrategy(currentRound);
     aiStrategy = strategyManager.getCurrentStrategy();
   }
 
@@ -68,7 +69,7 @@ public class Game {
         }
 
         // Set the strategy dynamically based on difficulty and round
-        strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory, aiRoundScoreList);
+        strategyManager.updateStrategy(currentRound);
         aiStrategy = strategyManager.getCurrentStrategy();
 
         // Use the Colour enum to validate and convert input

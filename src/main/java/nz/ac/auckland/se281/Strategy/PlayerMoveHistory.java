@@ -1,8 +1,8 @@
 package nz.ac.auckland.se281.Strategy;
 
-import nz.ac.auckland.se281.model.Colour;
 import java.util.ArrayList;
 import java.util.List;
+import nz.ac.auckland.se281.model.Colour;
 
 public class PlayerMoveHistory {
   private List<String> playerMoveHistory;

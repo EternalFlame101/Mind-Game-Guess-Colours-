@@ -7,13 +7,13 @@ import nz.ac.auckland.se281.Main.Difficulty;
 public class StrategyManager {
   private AiDifficulty currentDifficulty;
 
-  public void setStrategy(
-      Difficulty difficulty,
-      int currentRound,
-      PlayerMoveHistory playerMoveHistory,
-      AiRoundScore aiRoundScoreList) {
+  public void createDifficulty(
+      Difficulty difficulty, PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     currentDifficulty =
         StrategyFactory.createAiDifficulty(difficulty, playerMoveHistory, aiRoundScoreList);
+  }
+
+  public void updateStrategy(int currentRound) {
     currentDifficulty.initializeStrategy(currentRound);
   }
 
