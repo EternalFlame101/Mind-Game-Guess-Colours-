@@ -55,13 +55,6 @@ public class Game {
       return;
     }
 
-    // Check if the game has already ended
-    if (currentRound > totalRounds) {
-      MessageCli.PRINT_END_GAME.printMessage(); // Notify that the game is over
-      showStats(); // Display the stats
-      return;
-    }
-
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
       String input;
@@ -135,6 +128,12 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, playerRoundScore);
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiRoundScore);
 
+      // Check if the game has already ended
+      if (currentRound == totalRounds) {
+        showStats(); // Display the stats
+        return;
+      }
+
       currentRound++;
     }
   }
@@ -147,16 +146,17 @@ public class Game {
     }
 
     // Showing the stats during the game
-    if (currentRound <= totalRounds) {
+    if (currentRound < totalRounds) {
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
       return;
     }
 
     // Game has ended, show final stats
-    if (currentRound > totalRounds) {
+    if (currentRound == totalRounds) {
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
+      MessageCli.PRINT_END_GAME.printMessage();
 
       if (playerTotalScore > aiTotalScore) {
         MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
