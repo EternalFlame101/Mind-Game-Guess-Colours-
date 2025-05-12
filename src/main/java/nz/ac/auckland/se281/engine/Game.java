@@ -127,12 +127,4 @@ public class Game {
   }
 
   public void showStats() {}
-
-  public void setAiStrategy(AiStrategy aiStrategy) {
-    this.aiStrategy = aiStrategy;
-  }
-
-  public AiStrategy getAiStrategy() {
-    return aiStrategy;
-  }
 }
