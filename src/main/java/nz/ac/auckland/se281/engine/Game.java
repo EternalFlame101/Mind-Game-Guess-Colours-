@@ -144,5 +144,11 @@ public class Game {
       MessageCli.GAME_NOT_STARTED.printMessage(); // Error message for unstarted game
       return;
     }
+
+    if (currentRound <= totalRounds) {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
+      return;
+    }
   }
 }
