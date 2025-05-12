@@ -1,6 +1,13 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.Factory.AiDifficulty;
+import nz.ac.auckland.se281.Factory.StrategyFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
+import nz.ac.auckland.se281.Strategy.AiStrategy;
+import nz.ac.auckland.se281.Strategy.AvoidLastStrategy;
+import nz.ac.auckland.se281.Strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.Strategy.RandomStrategy;
+import nz.ac.auckland.se281.Strategy.StrategyManager;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
@@ -14,10 +21,11 @@ public class Game {
   private String namePlayer;
   private Colour playerChosenColour;
   private Colour playerGuessColour;
-  private AiStrategy strategy = null; // AI strategy
+  private AiStrategy aiStrategy = null; // AI strategy
   private int playerTotalScore;
   private int aiTotalScore;
   private PlayerMoveHistory playerMoveHistory = new PlayerMoveHistory(); // AI move history
+  private StrategyManager strategyManager = new StrategyManager();
 
   public Game() {
   }
@@ -32,8 +40,9 @@ public class Game {
     this.playerTotalScore = 0;
     this.aiTotalScore = 0;
 
-    // Use the AiFactory to set the AI strategy
-    strategy = AiFactory.createAiStrategy(difficulty, playerMoveHistory);
+    // Use the factory to create the AI difficulty
+    strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory);
+    aiStrategy = strategyManager.getCurrentStrategy();
   }
 
   public void play() {
@@ -58,6 +67,10 @@ public class Game {
           continue;
         }
 
+        // Set the strategy dynamically based on difficulty and round
+        strategyManager.setStrategy(difficulty, currentRound, playerMoveHistory);
+        aiStrategy = strategyManager.getCurrentStrategy();
+
         // Use the Colour enum to validate and convert input
         playerChosenColour = Colour.fromInput(playerInput[0].trim());
         playerGuessColour = Colour.fromInput(playerInput[1].trim());
@@ -75,23 +88,9 @@ public class Game {
         validInput = true;
       }
 
-      if (difficulty == Difficulty.EASY) {
-        // AI chooses a colour and makes a guess
-        aiChosenColour = strategy.chooseColour();
-        aiGuessColour = strategy.guessColour();
-      } else if (difficulty == Difficulty.MEDIUM) {
-        if (currentRound < 2) {
-          strategy = new RandomStrategy(); // Use random strategy for the first round
-        } else {
-          strategy = new AvoidLastColourStrategy(playerMoveHistory); // Switch to AvoidLast strategy
-        }
-        aiChosenColour = strategy.chooseColour();
-        aiGuessColour = strategy.guessColour();
-      } else if (difficulty == Difficulty.HARD) {
-        // AI chooses a colour and makes a guess
-        aiChosenColour = strategy.chooseColour();
-        aiGuessColour = strategy.guessColour();
-      }
+      // AI chooses a colour and makes a guess
+      aiChosenColour = aiStrategy.chooseColour();
+      aiGuessColour = aiStrategy.guessColour();
 
       // Print the move information using the Colour enum
       MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChosenColour.name(), aiGuessColour.name());
@@ -128,4 +127,12 @@ public class Game {
   }
 
   public void showStats() {}
+
+  public void setAiStrategy(AiStrategy aiStrategy) {
+    this.aiStrategy = aiStrategy;
+  }
+
+  public AiStrategy getAiStrategy() {
+      return aiStrategy;
+  }
 }

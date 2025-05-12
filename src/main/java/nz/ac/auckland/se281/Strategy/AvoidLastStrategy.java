@@ -1,11 +1,11 @@
-package nz.ac.auckland.se281.engine;
+package nz.ac.auckland.se281.Strategy;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class AvoidLastColourStrategy implements AiStrategy, AiDifficulty {
+public class AvoidLastStrategy implements AiStrategy {
   private PlayerMoveHistory playerMoveHistory;
 
-  public AvoidLastColourStrategy(PlayerMoveHistory playerMoveHistory) {
+  public AvoidLastStrategy(PlayerMoveHistory playerMoveHistory) {
     this.playerMoveHistory = playerMoveHistory;
   }
 
