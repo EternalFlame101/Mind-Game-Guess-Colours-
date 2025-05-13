@@ -1,8 +1,8 @@
-package nz.ac.auckland.se281.tempFactory;
+package nz.ac.auckland.se281.factory;
 
-import nz.ac.auckland.se281.tempFactory.AvoidLastStrategy;
-import nz.ac.auckland.se281.tempFactory.PlayerMoveHistory;
-import nz.ac.auckland.se281.tempFactory.RandomStrategy;
+import nz.ac.auckland.se281.strategy.AvoidLastStrategy;
+import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.strategy.RandomStrategy;
 
 public class MediumDifficulty extends AiDifficulty {
   public MediumDifficulty(PlayerMoveHistory playerMoveHistory) {

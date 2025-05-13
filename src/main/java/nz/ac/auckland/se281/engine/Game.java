@@ -7,10 +7,10 @@ import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
-import nz.ac.auckland.se281.tempFactory.AiRoundScore;
-import nz.ac.auckland.se281.tempFactory.AiStrategy;
-import nz.ac.auckland.se281.tempFactory.PlayerMoveHistory;
-import nz.ac.auckland.se281.tempFactory.StrategyManager;
+import nz.ac.auckland.se281.strategy.AiRoundScore;
+import nz.ac.auckland.se281.strategy.AiStrategy;
+import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.strategy.StrategyManager;
 
 public class Game {
   // Constants, fields and variables defined here

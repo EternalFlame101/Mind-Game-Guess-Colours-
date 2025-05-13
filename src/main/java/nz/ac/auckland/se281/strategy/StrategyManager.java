@@ -1,4 +1,4 @@
-package nz.ac.auckland.se281.tempStrategy;
+package nz.ac.auckland.se281.strategy;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.factory.AiDifficulty;
