@@ -1,10 +1,10 @@
-package nz.ac.auckland.se281.factory;
+package nz.ac.auckland.se281.tempFactory;
 
-import nz.ac.auckland.se281.strategy.AiRoundScore;
-import nz.ac.auckland.se281.strategy.AvoidLastStrategy;
-import nz.ac.auckland.se281.strategy.LeastUsedStrategy;
-import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
-import nz.ac.auckland.se281.strategy.RandomStrategy;
+import nz.ac.auckland.se281.tempFactory.AiRoundScore;
+import nz.ac.auckland.se281.tempFactory.AvoidLastStrategy;
+import nz.ac.auckland.se281.tempFactory.LeastUsedStrategy;
+import nz.ac.auckland.se281.tempFactory.PlayerMoveHistory;
+import nz.ac.auckland.se281.tempFactory.RandomStrategy;
 
 public class HardDifficulty extends AiDifficulty {
   public HardDifficulty(PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {

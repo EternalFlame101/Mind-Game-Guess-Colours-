@@ -1,6 +1,6 @@
-package nz.ac.auckland.se281.factory;
+package nz.ac.auckland.se281.tempFactory;
 
-import nz.ac.auckland.se281.strategy.RandomStrategy;
+import nz.ac.auckland.se281.tempFactory.RandomStrategy;
 
 public class EasyDifficulty extends AiDifficulty {
   public EasyDifficulty() {

@@ -1,8 +1,8 @@
-package nz.ac.auckland.se281.factory;
+package nz.ac.auckland.se281.tempFactory;
 
 import nz.ac.auckland.se281.Main.Difficulty;
-import nz.ac.auckland.se281.strategy.AiRoundScore;
-import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.tempFactory.AiRoundScore;
+import nz.ac.auckland.se281.tempFactory.PlayerMoveHistory;
 
 public class StrategyFactory {
   public static AiDifficulty createAiDifficulty(
