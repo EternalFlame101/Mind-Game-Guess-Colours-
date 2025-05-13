@@ -28,15 +28,17 @@ public class Game {
   private PlayerMoveHistory playerMoveHistory; // AI move history
   private StrategyManager strategyManager;
   private AiRoundScore aiRoundScoreList; // AI round score
+  private boolean gameStarted = false; // Flag to check if the game has started
 
   // Constructor for the Game class
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
     this.totalRounds = numRounds;
-    this.currentRound = 1;
+    this.currentRound = 0;
     this.playerTotalScore = 0;
     this.aiTotalScore = 0;
+    this.gameStarted = true;
     this.playerMoveHistory = new PlayerMoveHistory();
     this.aiRoundScoreList = new AiRoundScore();
     this.strategyManager = new StrategyManager();
@@ -49,10 +51,12 @@ public class Game {
 
   public void play() {
     // Check if the game has been started
-    if (currentRound == 0) {
+    if (currentRound == 0 && !gameStarted) {
       MessageCli.GAME_NOT_STARTED.printMessage(); // Error message for unstarted game
       return;
     }
+
+    currentRound++;
 
     if (currentRound <= totalRounds) {
       MessageCli.START_ROUND.printMessage(currentRound, totalRounds);
@@ -136,20 +140,18 @@ public class Game {
         showStats(); // Display the stats
         return;
       }
-
-      currentRound++;
     }
   }
 
   public void showStats() {
     // Check if the game has been started
-    if (currentRound == 0) {
+    if (currentRound == 0 && !gameStarted) {
       MessageCli.GAME_NOT_STARTED.printMessage(); // Error message for unstarted game
       return;
     }
 
     // Showing the stats during the game
-    if (currentRound < totalRounds) {
+    if (currentRound < totalRounds && gameStarted) {
       MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, playerTotalScore);
       MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiTotalScore);
       return;
