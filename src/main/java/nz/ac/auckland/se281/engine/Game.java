@@ -1,5 +1,8 @@
 package nz.ac.auckland.se281.engine;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
@@ -62,8 +65,12 @@ public class Game {
 
       while (!validInput) {
         MessageCli.ASK_HUMAN_INPUT.printMessage();
-        input = Utils.scanner.nextLine();
+        input = Utils.scanner.nextLine().trim();
         playerInput = input.split(" ");
+
+        List<String> playerInputList = new ArrayList<>(Arrays.asList(playerInput));
+        playerInputList.removeIf(String::isEmpty);
+        playerInput = playerInputList.toArray(new String[0]);
 
         if (playerInput.length != 2) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
@@ -75,8 +82,8 @@ public class Game {
         aiStrategy = strategyManager.getCurrentStrategy();
 
         // Use the Colour enum to validate and convert input
-        playerChosenColour = Colour.fromInput(playerInput[0].trim());
-        playerGuessColour = Colour.fromInput(playerInput[1].trim());
+        playerChosenColour = Colour.fromInput(playerInput[0]);
+        playerGuessColour = Colour.fromInput(playerInput[1]);
 
         if (playerChosenColour == null || playerGuessColour == null) {
           MessageCli.INVALID_HUMAN_INPUT.printMessage();
