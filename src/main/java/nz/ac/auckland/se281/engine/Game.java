@@ -138,7 +138,6 @@ public class Game {
       // Check if the game has already ended
       if (currentRound == totalRounds) {
         showStats(); // Display the stats
-        return;
       }
     }
   }

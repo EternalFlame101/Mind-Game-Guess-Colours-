@@ -3,7 +3,7 @@ package nz.ac.auckland.se281.strategy;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AiRoundScore { 
+public class AiRoundScore {
   private List<Integer> roundScores;
 
   public AiRoundScore() {
