@@ -1,10 +1,10 @@
 package nz.ac.auckland.se281.factory;
 
 import nz.ac.auckland.se281.Main.Difficulty;
-import nz.ac.auckland.se281.strategy.AiRoundScore;
-import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
+import nz.ac.auckland.se281.storage.AiRoundScore;
+import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 
-public class StrategyFactory {
+public class Difficultlyactory {
   public static AiDifficulty createAiDifficulty(
       Difficulty difficulty, PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     switch (difficulty) {

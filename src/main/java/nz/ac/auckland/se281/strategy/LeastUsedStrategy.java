@@ -1,6 +1,7 @@
 package nz.ac.auckland.se281.strategy;
 
 import nz.ac.auckland.se281.model.Colour;
+import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 
 public class LeastUsedStrategy extends AiStrategy {
   private PlayerMoveHistory playerMoveHistory;

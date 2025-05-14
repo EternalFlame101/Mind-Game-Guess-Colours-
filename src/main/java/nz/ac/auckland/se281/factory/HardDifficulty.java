@@ -1,9 +1,9 @@
 package nz.ac.auckland.se281.factory;
 
-import nz.ac.auckland.se281.strategy.AiRoundScore;
+import nz.ac.auckland.se281.storage.AiRoundScore;
+import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 import nz.ac.auckland.se281.strategy.AvoidLastStrategy;
 import nz.ac.auckland.se281.strategy.LeastUsedStrategy;
-import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
 import nz.ac.auckland.se281.strategy.RandomStrategy;
 
 public class HardDifficulty extends AiDifficulty {

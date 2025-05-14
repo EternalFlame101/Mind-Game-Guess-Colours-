@@ -1,4 +1,4 @@
-package nz.ac.auckland.se281.strategy;
+package nz.ac.auckland.se281.storage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,6 @@ public class AiRoundScore {
   }
 
   public int getLastAiRoundScore() {
-    System.out.println("Last AI round score: " + roundScores.get(roundScores.size() - 1));
     return roundScores.get(roundScores.size() - 1);
   }
 }

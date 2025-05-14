@@ -7,9 +7,9 @@ import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
-import nz.ac.auckland.se281.strategy.AiRoundScore;
+import nz.ac.auckland.se281.storage.AiRoundScore;
+import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 import nz.ac.auckland.se281.strategy.AiStrategy;
-import nz.ac.auckland.se281.strategy.PlayerMoveHistory;
 import nz.ac.auckland.se281.strategy.StrategyManager;
 
 public class Game {

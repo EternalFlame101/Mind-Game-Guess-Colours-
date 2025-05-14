@@ -1,4 +1,4 @@
-package nz.ac.auckland.se281.strategy;
+package nz.ac.auckland.se281.storage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,11 +47,6 @@ public class PlayerMoveHistory {
         countYellow++;
       }
     }
-
-    System.out.println("Red: " + countRed);
-    System.out.println("Green: " + countGreen);
-    System.out.println("Blue: " + countBlue);
-    System.out.println("Yellow: " + countYellow);
 
     // Find the least chosen colour
     // If all colours are equally chosen, return the highest priority colour

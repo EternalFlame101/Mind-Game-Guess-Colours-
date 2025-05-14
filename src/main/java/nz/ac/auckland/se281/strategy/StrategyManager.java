@@ -2,7 +2,9 @@ package nz.ac.auckland.se281.strategy;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.factory.AiDifficulty;
-import nz.ac.auckland.se281.factory.StrategyFactory;
+import nz.ac.auckland.se281.factory.Difficultlyactory;
+import nz.ac.auckland.se281.storage.AiRoundScore;
+import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 
 public class StrategyManager {
   private AiDifficulty currentDifficulty;
@@ -10,7 +12,7 @@ public class StrategyManager {
   public void createDifficulty(
       Difficulty difficulty, PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     currentDifficulty =
-        StrategyFactory.createAiDifficulty(difficulty, playerMoveHistory, aiRoundScoreList);
+        Difficultlyactory.createAiDifficulty(difficulty, playerMoveHistory, aiRoundScoreList);
   }
 
   public void updateStrategy(int currentRound) {
