@@ -4,7 +4,7 @@ import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.storage.AiRoundScore;
 import nz.ac.auckland.se281.storage.PlayerMoveHistory;
 
-public class Difficultlyactory {
+public class DifficultlyFactory {
   public static AiDifficulty createAiDifficulty(
       Difficulty difficulty, PlayerMoveHistory playerMoveHistory, AiRoundScore aiRoundScoreList) {
     switch (difficulty) {
